@@ -33,11 +33,40 @@ function calcolaPrezzo() {
 
     prezzoFinale = prezzoFinale.toFixed(2);
 
-    // Output in HTML + console
-    document.querySelector('#result').innerHTML =
-        `Prezzo totale: <strong>${prezzoFinale} €</strong><br>
-                 Dettagli: ${km} km, ${anni} anni`;
-    console.log(`Prezzo totale: ${prezzoFinale} €`);
+
+    document.querySelector('#result').innerHTML = `
+    <div class="row g-3 align-items-center">
+    <!-- Prezzo Principale -->
+    <div class="col-12">
+        <div class="bg-success bg-opacity-10 border border-success border-3 rounded-4 p-4 text-center">
+        <div class="h6 text-success text-uppercase fw-bold mb-2 opacity-75">
+            Prezzo Totale
+        </div>
+        <div class="display-4 fw-bold text-success mb-0">
+            ${prezzoFinale} €
+        </div>
+        </div>
+    </div>
+    
+    <!-- Dettagli -->
+    <div class="col-md-6 col-12">
+        <div class="card border-0 bg-light h-100">
+        <div class="card-body text-center p-3">
+            <div class="text-muted text-uppercase fw-semibold small mb-1">Distanza</div>
+            <div class="h5 fw-bold text-dark mb-0">${km} km</div>
+        </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-12">
+        <div class="card border-0 bg-light h-100">
+        <div class="card-body text-center p-3">
+            <div class="text-muted text-uppercase fw-semibold small mb-1">Età</div>
+            <div class="h5 fw-bold text-dark mb-0">${anni} anni</div>
+        </div>
+        </div>
+    </div>
+    </div>`;
 }
 
 
